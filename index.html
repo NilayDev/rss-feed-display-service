@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RSS Display Service</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.4/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-DQvkBjpPgn7RC31MCQoOeC9TI2kdqa4+BSgNMNj8v77fdC77Kj5zpWFTJaaAoMbC"
+      crossorigin="anonymous"
+    />
+    <!-- Add Handlebars.js -->
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
+    <!-- Add our custom styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <section class="py-5 text-center container">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1 class="fw-light">RSS feeds</h1>
+          <p class="lead text-muted">Click to load feed</p>
+          <div class="btn-group mb-3">
+            <a
+              href="#"
+              class="btn btn-outline-secondary"
+              data-url="https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffeeds.bbci.co.uk%2Fnews%2Frss.xml"
+              >BBC News</a
+            >
+            <a
+              href="#"
+              class="btn btn-outline-secondary"
+              data-url="https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.buzzfeed.com%2Fuk%2Findex.xml"
+              >Buzzfeed</a
+            >
+            <a
+              href="#"
+              class="btn btn-outline-secondary"
+              data-url="https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Ffliplet.com%2Ffeed"
+              >Fliplet</a
+            >
+            <a
+              href="#"
+              class="btn btn-outline-secondary"
+              data-url="https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.ft.com%2Fworld%3Fformat%3Drss"
+              >FT</a
+            >
+          </div>
+          <div class="d-flex justify-content-center align-items-center gap-3">
+            <h2 id="current-feed-title" class="h4 mb-0 visually-hidden"></h2>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Spinner -->
+      <div
+        class="alert alert-secondary text-center p-5 visually-hidden"
+        id="loading-state"
+      >
+        <div
+          class="spinner-border text-primary"
+          role="status"
+          style="width: 3rem; height: 3rem"
+        >
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="mt-3 text-muted">Loading feed...</div>
+      </div>
+
+      <!-- Error state UI -->
+      <div class="alert alert-danger visually-hidden">
+        <h5>Unable to load feed</h5>
+        Feed could not be converted, probably not a valid RSS feed.<br />
+        <small><a href="#">Open feed in a new tab</a></small>
+      </div>
+
+      <!-- Feed Container -->
+      <div
+        class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3 feed-container"
+      ></div>
+    </div>
+
+    <!-- Pagination -->
+    <section class="py-5 text-center container">
+      <div class="row py-lg-5">
+        <nav
+          aria-label="Page navigation"
+          class="d-flex justify-content-center visually-hidden"
+          id="pagination-section"
+        >
+          <ul class="pagination">
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span>
+                <span class="">Previous</span>
+              </a>
+            </li>
+            <!-- Page numbers will be dynamically inserted here -->
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Next">
+                <span class="">Next</span>
+                <span aria-hidden="true">&raquo;</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.4/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YUe2LzesAfftltw+PEaao2tjU/QATaW/rOitAq67e0CT0Zi2VVRL0oC4+gAaeBKu"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Handlebars template for feed items -->
+    <script id="feed-item-template" type="text/x-handlebars-template">
+      <div class="col">
+        <div class="card shadow-sm">
+          {{#if thumbnail}}
+            <img src="{{thumbnail}}" alt="{{title}}" />
+          {{else}}
+            <img
+              src="https://picsum.photos/seed/{{guid}}/300/225"
+              alt="{{title}}"
+            />
+          {{/if}}
+          <div class="card-body">
+            <h5>{{title}}</h5>
+            <p class="card-text"><small>{{description}}</small></p>
+            <div class="card-actions">
+              <p><a href="{{link}}" target="_blank">Read more &rarr;</a></p>
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-muted">{{formatDate pubDate}}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </script>
+
+    <script src="main.js"></script>
+  </body>
+</html>
